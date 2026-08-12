@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoopFeed | Article</title>
+  <link rel="icon" href="https://img.icons8.com/?size=100&id=80373&format=png&color=000000" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="blog-header">
+      <a href="index.html" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none; color:inherit;">
+        <div class="logo-area">
+          <div class="logo-icon"><i class="fas fa-basketball"></i></div>
+          <div class="logo-text">Hoop<span>Feed</span></div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html">WNBA</a>
+        <a href="index.html">NBA</a>
+        <a href="index.html">Features</a>
+        <a href="index.html">Podcast</a>
+      </div>
+    </header>
+
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to HoopFeed</a>
+
+    <!-- ARTICLE -->
+    <article class="article-page" id="articleContent">
+      <div class="article-meta-top">
+        <span class="league" id="articleLeague"></span>
+        <span id="articleDate"></span>
+        <span id="articleReadTime"></span>
+      </div>
+      <h1 id="articleTitle"></h1>
+      <div class="article-hero" id="articleHero"></div>
+      <div class="article-body" id="articleBody"></div>
+    </article>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="blog-footer">
+    <div class="footer-row">
+      <div class="footer-copyright">
+        <p>© 2026 HoopFeed — WNBA & NBA blog</p>
+        <p class="author-name">By Nazrin Jamalkhanli</p>
+      </div>
+
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-spotify"></i></a>
+      </div>
+
+      <div class="footer-contact">
+        <p><i class="fas fa-phone"></i> +994 51 980 55 60</p>
+        <p><i class="fas fa-envelope"></i> nazrinjamalkhanli@wnba.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> Baku, Azerbaijan</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./articles-data.js"></script>
+  <script src="./article.js"></script>
+
+</body>
+</html>

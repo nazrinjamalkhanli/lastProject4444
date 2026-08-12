@@ -1,6 +1,7 @@
-(function() {
+(function () {
   "use strict";
 
+  /* ===== STATS WIDGET ===== */
   const ptsEl = document.getElementById('ptsStat');
   const rebEl = document.getElementById('rebStat');
   const refreshBtn = document.getElementById('refreshStatsBtn');
@@ -20,7 +21,7 @@
   updateStats();
 
   if (refreshBtn) {
-    refreshBtn.addEventListener('click', function(e) {
+    refreshBtn.addEventListener('click', function (e) {
       e.preventDefault();
       refreshBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> updating';
       setTimeout(() => {
@@ -30,56 +31,166 @@
     });
   }
 
-  // ===== NAV FILTER FEATURE =====
-  // Məqsəd: NBA / WNBA / Home düymələrinə klikləyəndə
-  // .blog-grid içindəki kartları filtərləmək
 
-  // 1. Bütün nav linklərini seçirik (NodeList qaytarır)
+
+
+  /* == NAV FILTER (NBA / WNBA / Home) ===== */
   const navLinks = document.querySelectorAll('.nav-links a');
-
-  // 2. Bütün blog kartlarını seçirik
   const blogCards = document.querySelectorAll('.blog-card');
 
-  // 3. Hər nav linkinə klik listener qoşuruq
-  navLinks.forEach(function (link) {
-  link.addEventListener('click', function (e) {
-    // href="#" səhifəni yuxarı atlatmasın deyə bunu dayandırırıq
-    e.preventDefault();
 
-      // hansı filter seçildi? (data-filter attribute-dan oxuyuruq)
+
+
+
+
+
+
+  
+ navLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+
       const selectedFilter = this.dataset.filter;
 
-      // "Features" və "Podcast" hələ hazır deyil - keçici olaraq heç nə etmirik
-      // (gələcəkdə bunlara ayrı səhifə/məzmun lazım olacaq)
-      if (selectedFilter === 'Features' || selectedFilter === 'Podcast') {
-        console.log(selectedFilter + ' bölməsi hələ hazır deyil');
-        return; // funksiyadan çıxırıq, aşağıdakı kod işləməsin
-      }
-
-      // 4. active class-ı köçürürük: əvvəlki hamısından silinir, klik olunana əlavə olunur
       navLinks.forEach(function (l) {
         l.classList.remove('active');
       });
       this.classList.add('active');
 
-      // 5. Hər kartı yoxla
+      // Home-a aid əlavə bölmələr (video, populyar, skorlar və s.)
+      const extraSections = document.querySelectorAll(
+        '.video-section, .popular-section, .scores-section, .upcoming-section, .quote-section, .newsletter-section, .stats-widget, .featured-grid'
+      );
+      extraSections.forEach(function (section) {
+        section.style.display = (selectedFilter === 'all') ? '' : 'none';
+      });
+
+      // "View all" linki yalnız Home-da görünsün
+      const blogViewAllLink = document.getElementById('blogViewAllLink');
+      if (blogViewAllLink) {
+        blogViewAllLink.style.display = (selectedFilter === 'all') ? '' : 'none';
+      }
+
+      // Blog grid: Home, WNBA, NBA seçilərkən görünsün, Features/Podcast-da gizlənsin
+      const showBlog = (selectedFilter === 'all' || selectedFilter === 'WNBA' || selectedFilter === 'NBA');
+      const blogGrid = document.querySelector('.blog-grid');
+      const blogGridTitle = document.getElementById('blogGridTitle');
+      if (blogGrid) blogGrid.style.display = showBlog ? '' : 'none';
+      if (blogGridTitle) blogGridTitle.style.display = showBlog ? '' : 'none';
+
+      let visibleCount = 0;
       blogCards.forEach(function (card) {
-        // kartın içindəki .league span-ının mətnini oxuyuruq
         const leagueSpan = card.querySelector('.league');
-        if (!leagueSpan) return; // əgər kartda .league yoxdursa, keç
+        if (!leagueSpan) return;
 
         const cardLeague = leagueSpan.textContent.trim();
 
-        // "all" seçilibsə HAMISINI göstər
-        // yoxsa yalnız uyğun league-i göstər
-        if (selectedFilter === 'all' || cardLeague === selectedFilter) {
-          card.style.display = ''; // default göstərilmə vəziyyətinə qaytarır
+        if (showBlog && (selectedFilter === 'all' || cardLeague === selectedFilter)) {
+          card.style.display = '';
+          visibleCount++;
         } else {
           card.style.display = 'none';
         }
       });
+
+      if (showBlog) {
+        showEmptyMessage(visibleCount, selectedFilter);
+      } else {
+        const emptyMsg = document.getElementById('emptyFilterMsg');
+        if (emptyMsg) emptyMsg.style.display = 'none';
+      }
+
+      // Features və Podcast bölmələri
+        const featuresSection = document.querySelector('.features-section');
+        const podcastSection = document.querySelector('.podcast-section');
+       if (featuresSection) featuresSection.style.display = (selectedFilter === 'Features') ? 'block' : 'none';
+        if (podcastSection) podcastSection.style.display = (selectedFilter === 'Podcast') ? 'block' : 'none';
     });
   });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  function showEmptyMessage(count, filter) {
+    let emptyMsg = document.getElementById('emptyFilterMsg');
+
+    if (count === 0) {
+      if (!emptyMsg) {
+        emptyMsg = document.createElement('p');
+        emptyMsg.id = 'emptyFilterMsg';
+        emptyMsg.style.textAlign = 'center';
+        emptyMsg.style.color = '#64748b';
+        emptyMsg.style.padding = '2rem 0';
+        emptyMsg.style.gridColumn = '1 / -1';
+        document.querySelector('.blog-grid').appendChild(emptyMsg);
+      }
+      emptyMsg.textContent = `Hazırda "${filter}" bölməsində məqalə yoxdur.`;
+      emptyMsg.style.display = '';
+    } else if (emptyMsg) {
+      emptyMsg.style.display = 'none';
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* ===== NEWSLETTER FORM ===== */
+  const newsletterForm = document.querySelector('.newsletter-form');
+
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', function (e) {
+      e.preventDefault(); // səhifənin reload olmasının qarşısını alır
+      const emailInput = newsletterForm.querySelector('input[type="email"]');
+      const email = emailInput.value.trim();
+
+      if (email) {
+        const btn = newsletterForm.querySelector('button');
+        const originalText = btn.textContent;
+        btn.textContent = '✓ Subscribed!';
+        btn.disabled = true;
+        emailInput.value = '';
+
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }, 2500);
+      }
+    });
+  }
+
+ 
 
   console.log('🏀 HoopFeed stats active');
   console.log('🏀 Nav filter aktivdir');
