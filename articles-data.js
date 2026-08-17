@@ -182,7 +182,7 @@ const articlesData = [
     date: "Jul 24, 2026",
     readTime: "3 min read",
     title: "A'ja Wilson named Finals MVP",
-    image: "./aja-wilson-768x432.jpg",
+    image: "./Aja-Wilson-768x432.jpg",
     content: [
       "A'ja Wilson capped off a dominant championship run by earning Finals MVP honors, averaging 28.3 points and 12.7 rebounds across the series for the Las Vegas Aces.",
       "Wilson controlled both ends of the floor, anchoring the defense while carrying the bulk of the scoring load whenever the offense needed a bucket.",

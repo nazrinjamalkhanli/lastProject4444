@@ -917,9 +917,256 @@ a.side-card {
 .podcast-info h4 { margin: 0; font-size: 1.1rem; }
 .podcast-info p { margin: 0; color: #64748b; font-size: 0.85rem; }
 
+
+
+.podcast-tag {
+  display: inline-block;
+  background: purple;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.podcast-featured {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.podcast-featured-cover {
+  position: relative;
+  flex: 0 0 260px;
+  height: 180px;
+  border-radius: 16px;
+  background-color: #d9e2ef;
+  background-size: cover;
+  background-position: center;
+}
+
+.podcast-play-lg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  font-size: 1.1rem;
+}
+
+.podcast-featured-info h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.podcast-desc {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 0.6rem;
+}
+
+.podcast-meta {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.podcast-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background-color: #d9e2ef;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @media screen and (max-width: 920px) {
   .players-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media screen and (max-width: 640px) {
   .players-grid { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+@media screen and (max-width: 768px) {
+  .podcast-featured {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .podcast-featured-cover {
+    flex: none;
+    width: 100%;
+    height: 200px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .podcast-episode {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+  .podcast-info h4 {
+    font-size: 1rem;
+  }
+}
+
+
+
+
+
+/* ===== DARK MODE TOGGLE BUTTON ===== */
+#darkModeToggle {
+  background: #f1f5f9;
+  color: #1e1e2f;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  margin-left: 1rem;
+}
+#darkModeToggle:hover { background: #e2e8f0; transform: scale(1.05); }
+
+/* ===== DARK MODE ===== */
+body.dark-mode {
+  background-color: #0f1115;
+  color: #e2e8f0;
+}
+
+body.dark-mode .container,
+body.dark-mode .side-card,
+body.dark-mode .blog-card,
+body.dark-mode .popular-item,
+body.dark-mode .score-card,
+body.dark-mode .upcoming-card,
+body.dark-mode .stats-widget,
+body.dark-mode .blog-footer,
+body.dark-mode .player-card,
+body.dark-mode .podcast-episode,
+body.dark-mode .podcast-featured,
+body.dark-mode .newsletter-form button {
+  background: #1c1f26;
+  color: #e2e8f0;
+}
+
+body.dark-mode .popular-item:hover,
+body.dark-mode .podcast-episode:hover {
+  background: #262b33;
+}
+
+body.dark-mode .card-img,
+body.dark-mode .player-photo,
+body.dark-mode .podcast-cover,
+body.dark-mode .podcast-featured-cover {
+  background-color: #2d323c;
+}
+
+body.dark-mode .card-meta,
+body.dark-mode .popular-content p,
+body.dark-mode .score-status,
+body.dark-mode .upcoming-time,
+body.dark-mode .player-team,
+body.dark-mode .player-stats .stat,
+body.dark-mode .podcast-info p,
+body.dark-mode .podcast-meta,
+body.dark-mode .podcast-desc,
+body.dark-mode .article-meta-top {
+  color: #94a3b8;
+}
+
+body.dark-mode .score-teams .team,
+body.dark-mode .upcoming-teams span:first-child,
+body.dark-mode .upcoming-teams span:last-child,
+body.dark-mode .player-stats .stat span,
+body.dark-mode .article-page h1,
+body.dark-mode .article-body p {
+  color: #e2e8f0;
+}
+
+body.dark-mode .blog-header,
+body.dark-mode .blog-footer {
+  border-color: #2d323c;
+}
+
+body.dark-mode #darkModeToggle {
+  background: #262b33;
+  color: #f1f5f9;
+}
+
+
+
+/* ===== MOBILE FINE-TUNING ===== */
+@media screen and (max-width: 640px) {
+  .blog-header {
+    position: relative;
+  }
+  #darkModeToggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-left: 0;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .newsletter-form {
+    flex-direction: column;
+  }
+  .newsletter-form input,
+  .newsletter-form button {
+    width: 100%;
+    min-width: 0;
+  }
+  .quote-content p {
+    font-size: 1.15rem;
+  }
+  .newsletter-content h3 {
+    font-size: 1.5rem;
+  }
+}
+
+
+@media screen and (max-width: 480px) {
+  .section-title {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .section-title h3 {
+    font-size: 1.4rem;
+  }
 }
